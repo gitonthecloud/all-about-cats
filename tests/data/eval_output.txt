@@ -1,0 +1,6 @@
+PASS siamese_origin 
+PASS bengal_origin 
+PASS maine_coon_origin 
+PASS unknown_breed 
+PASS off_topic 
+5/5 passed
