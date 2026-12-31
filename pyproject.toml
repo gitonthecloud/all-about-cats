@@ -1,0 +1,26 @@
+[project]
+name = "Cat Agent"
+version = "1.0.0"
+description = "An AI agent that answers questions about cats."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+
+[tool.ruff]
+line-length = 200
+target-version = "py310"
+
+# "Enable the linting rules whose codes start with E, F, I, B, and UP."
+# E - Checks for coding-style violations.
+# F - Checks for potential programming errors.
+# I - Checks for import-related issues.
+# B - Checks for potential bugs and design problems.
+# UP - Checks for potential performance issues.
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
