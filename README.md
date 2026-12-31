@@ -61,21 +61,43 @@ sequenceDiagram
 
 ## Usage
 
+Using the command line:
+
 ```bash
-python -m cat-agent
+cd src
+python -m cli
 Ask me about cat breeds (type 'exit' to quit):
 
 At the above prompt, type a question e.g. "Tell me about British Shorthair"
 
 +++++++++
 
-python -m cat-agent
+Sample:
+
+cd src
+python -m cli
 Ask me about cat breeds (type 'exit' to quit): What is so special about Egyption cats?
 
 [...agent's answer...]
 The Egyptian Mau is a medium-sized, muscular, and naturally spotted cat breed with distinctive gooseberry-green eyes. It's one of the oldest domestic cat breeds, possibly descended from ancient Egyptian cats, and is the only naturally spotted domestic breed. Their name 'Mau' is the Egyptian word for cat. They are known for being agile, dependent, gentle, intelligent, lively, loyal, playful, and devoted.
 
 ```
+
+Using the API:
+```bash
+uvicorn api:app --reload
+```
+
+Open http://localhost:8000/docs and submit a question,
+
+or run the following:
+
+```bash
+curl -X POST http://localhost:8000/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What is a Lynx?"}'
+
+
 
 ## Testing and Evaluation
 
