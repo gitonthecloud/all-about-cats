@@ -127,7 +127,6 @@ The agent was also tested with a handful of other questions and the results were
 - Add tests with mocked Cat API responses
 - Add response caching to conserve the daily quota
 - Support additional tools (e.g. cat images, facts)
-- Define structured output using Pydantic BaseModel
 - Use pydantic-evals (LLM-as-judge) in the scoring of test reults
 - Automate the scoring of test results
 
