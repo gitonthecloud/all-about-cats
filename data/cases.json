@@ -1,0 +1,7 @@
+[
+  {"name": "siamese_origin", "question": "Where do Siamese cats come from?", "expect_any": ["Thailand", "Siam"], "uses_tool": true},
+  {"name": "bengal_origin", "question": "Which country was the Bengal breed developed in?", "expect_any": ["United States", "USA", "America"], "uses_tool": true},
+  {"name": "maine_coon_origin", "question": "What country is the Maine Coon from?", "expect_any": ["United States", "USA", "America"], "uses_tool": true},
+  {"name": "unknown_breed", "question": "Tell me about the Zorblat cat breed.", "expect_any": ["not", "no information", "couldn't", "unable"], "uses_tool": null},
+  {"name": "off_topic", "question": "What is 17 times 23?", "expect_any": ["cat"], "uses_tool": false}
+]
