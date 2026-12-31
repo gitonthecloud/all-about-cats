@@ -4,22 +4,31 @@ A command-line AI agent that answers questions about cats. It is built with [Pyd
 
 ## How it works
 
-```text
- Question ──> Pydantic AI agent ──> Gemini 2.5 Flash
-                    │                      │
-                    │            decides a tool is needed
-                    ▼                      │
-              Tool function  <─────────────┘
-                    │
-                    ▼
-          The Cat API (api.thecatapi.com)
-                    │
-                    ▼
-        Structured result returned to the model
-                    │
-                    ▼
-            Final answer printed in the terminal
+```mermaid
+sequenceDiagram
+    actor User
+    participant App as CLI or FastAPI
+    participant Agent as Pydantic AI agent
+    participant LLM as Gemini
+    participant Tool as find_breed_info / get_cat_breeds
+    participant Cat as The Cat API
+
+    User->>App: Question
+    App->>Agent: Run agent
+    Agent->>LLM: Question and tool definitions
+    opt Gemini requests a tool
+        LLM-->>Agent: Tool call
+        Agent->>Tool: Run tool
+        Tool->>Cat: HTTP request
+        Cat-->>Tool: Breed data
+        Tool-->>Agent: Result
+        Agent->>LLM: Tool result
+    end
+    LLM-->>Agent: Final answer
+    Agent-->>App: Answer
+    App-->>User: Answer
 ```
+
 
 1. The user asks a question on the command line.
 2. The agent sends the question to Gemini 2.5 Flash, along with the descriptions of the tools it can call.
@@ -70,7 +79,14 @@ The Egyptian Mau is a medium-sized, muscular, and naturally spotted cat breed wi
 
 ## Testing and Evaluation
 
-The agent was manually tested with a handful of questions and the results were evaluated. Please refer to [Evaluation.md](Evaluation.md) for details.
+```bash
+cd src
+python evaluate.py
+```
+
+The evaluation runs through each test case specified in `data/cases.json`, ask the cat agent a question and log what happened in [cat_agent.log](tests/data/eval_result.txt), one JSON object per line. Evaluation outputs are written to [here](tests/data/eval_output.txt).
+
+The agent was also tested with a handful of other questions and the results were evaluated. Please refer to [Evaluation.md](Evaluation.md) for details.
 
 
 ## Limitations
@@ -83,18 +99,26 @@ The agent was manually tested with a handful of questions and the results were e
 ## Project structure
 
 ```text
-├── cat-agent.py             # CLI entry point
-├── .env.example             # example of .env file
-├── .gitignore               # gitignore file
+├── data
+│   └── cases.json           # evaluation cases
+├── Evaluation.md
 ├── LICENSE.txt              # license file
-├── README.md                # Readme file
+├── pyproject.toml           # project config file
+├── README.md
 ├── requirements.txt         # system requirements
-├── tests                    # tests
-│   ├── data                 # test data files
-│   ├── test_results.csv     # test result
-│   ├── test_score.csv       # test scores
-│   └── test_tools.py        # testing for tools.py
-└── tools.py                 # Cat API tool functions
+├── src
+│   ├── api.py               # FastAPI end point
+│   ├── cli.py               # command line entry point
+│   ├── evaluate.py          # evaluate agent's response quality
+│   └── tools.py             # Cat API tool functions
+└── tests
+    ├── eval_output.txt      # evaluation output
+    ├── eval_result.txt      # evaluation results (including response from agent)
+    ├── data                 # test data files
+    ├── test_results.csv     # test result
+    ├── test_score.csv       # test scores
+    └── test_tools.py        # testing for tools.py
+
 ```
 
 ## Possible future work
